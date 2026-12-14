@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 
 @TeleOp(name = "UGHHHHHTeleOp", group = "TeleOp")
@@ -18,7 +19,7 @@ public class GraceExampleTeleOp extends LinearOpMode {
         DcMotor motor2 = hardwareMap.get(DcMotor.class, "motor2");
         DcMotor motor3 = hardwareMap.get(DcMotor.class, "motor3");
         DcMotor motor4 = hardwareMap.get(DcMotor.class, "motor4");
-        DcMotor spinForever = hardwareMap.get(DcMotor.class, "spinForever");
+        // DcMotor spinForever = hardwareMap.get(DcMotor.class, "spinForever");
          myServo = hardwareMap.get(Servo.class, "myServo");
          // positional servo
     // motor4 is moving backwards and motor2 is moving slowly when making the drive go forward
@@ -30,7 +31,7 @@ public class GraceExampleTeleOp extends LinearOpMode {
         boolean shouldStopOrStart = false;
         boolean motorStopOrStart = false;
 
-        motor2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
         motor2.setDirection(DcMotorSimple.Direction.REVERSE);
         motor4.setDirection(DcMotorSimple.Direction.REVERSE);
         // Wait for "Start" to be pressed on the driver station
@@ -69,7 +70,7 @@ public class GraceExampleTeleOp extends LinearOpMode {
             motor.setPower(frontRightPower);
             motor3.setPower(backRightPower);
 
-            spinForever.setPower(1);
+            // spinForever.setPower(1);
 
 //            // If x is pressed, turn on the motor
 //            if (gamepad1.xWasPressed()) {
