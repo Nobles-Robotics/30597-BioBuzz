@@ -55,7 +55,7 @@ public class GraceExampleTeleOp extends LinearOpMode {
                 backLeftPower /= max;
                 backRightPower /= max;
             }
-            //send power to motors
+            //send power to mo motors
             motor2.setPower(frontLeftPower);
             motor4.setPower(backLeftPower);
             motor.setPower(frontRightPower);
@@ -107,7 +107,7 @@ public class GraceExampleTeleOp extends LinearOpMode {
             telemetry.update();
 
             // If you want to show text, you can do that too
-            telemetry.addLine("hello world");
+            telemetry.addLine("hiiiiiiiiiiiii");
             telemetry.update();
         }
     }
