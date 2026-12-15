@@ -40,9 +40,9 @@ public class GraceExampleTeleOp extends LinearOpMode {
         // This is the main "loop" of the teleop and what runs every "loop"
         while (opModeIsActive()) {
 
-            double forward = -gamepad1.left_stick_y;
-            double strafe = gamepad1.left_stick_x;
-            double turn = gamepad1.right_stick_x;
+            double forward = -0;
+            double strafe = 0;
+            double turn = 0;
 
             double frontLeftPower = forward + strafe + turn;
             double backLeftPower = forward-strafe+turn;
@@ -53,11 +53,7 @@ public class GraceExampleTeleOp extends LinearOpMode {
             max = Math.max(max, Math.abs(frontRightPower));
             max = Math.max(max, Math.abs(backRightPower));
 
-            telemetry.addData("max: ", max);
-            telemetry.addData("FLP: ", frontLeftPower);
-            telemetry.addData("BLP: ", backLeftPower);
-            telemetry.addData("FRP: ", frontRightPower);
-            telemetry.addData("BRP: ", backRightPower);
+            
             if(max > 1.0) {
                 frontLeftPower/=max;
                 backLeftPower /= max;
@@ -85,34 +81,7 @@ public class GraceExampleTeleOp extends LinearOpMode {
 //                motor.setPower(0);
 //                // motor2.setPower(0.5);
 //            }
-            if(gamepad1.yWasPressed()){
-                motorStopOrStart = !motorStopOrStart;
-            }
 
-            if (gamepad1.bWasPressed()){
-                shouldStopOrStart = !shouldStopOrStart;
-            }
-
-            if (shouldStopOrStart) {
-                motor2.setPower(1);
-            } else {
-                motor2.setPower(0);
-            }
-            if (motorStopOrStart) {
-                motor.setPower(1);
-            } else {
-                motor.setPower(0);
-            }
-
-            if(gamepad1.a){
-                myServo.setPosition(1); // max position
-            }
-            if(gamepad1.b){
-                myServo.setPosition(0.5); // middle position
-            }
-            if(gamepad1.y){
-                myServo.setPosition(0); // min position
-            }
 
             telemetry.addData("Servo Position", myServo.getPosition());
             telemetry.update();
