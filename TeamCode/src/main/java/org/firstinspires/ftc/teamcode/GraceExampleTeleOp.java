@@ -61,10 +61,10 @@ public class GraceExampleTeleOp extends LinearOpMode {
                 frontRightPower /= max;
             }
             //send power to mo motors
-            motor2.setPower(frontLeftPower);
-            motor4.setPower(backLeftPower);
-            motor.setPower(frontRightPower);
-            motor3.setPower(backRightPower);
+            motor2.setPower(frontLeftPower * .5);
+            motor4.setPower(backLeftPower * .5);
+            motor.setPower(frontRightPower * .5);
+            motor3.setPower(backRightPower * .5);
 
             // spinForever.setPower(1);
 
