@@ -69,8 +69,8 @@ public class GraceExampleTeleOp extends LinearOpMode {
             // spinForever.setPower(1);
 
 //            // If x is pressed, turn on the motor
-            if (gamepad1.xWasPressed()) {
-                motor4.setPower(1);
+//            if (gamepad1.xWasPressed()) {
+//                motor4.setPower(1);
             }
             // If y is pressed, run the motor in reverse
 //            if (gamepad1.yWasPressed()) {
