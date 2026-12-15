@@ -43,6 +43,16 @@ public class AUTONOMOUS extends LinearOpMode {
         // This is the main "loop" of the teleop and what runs every "loop"
         while (opModeIsActive()) {
 
+            ElapsedTime timer = new ElapsedTime();
+
+            if (timer.milliseconds() > 25000){
+                driveStraight();
+            }
+
+            void driveStraight(){
+
+            }
+
             double forward = -0;
             double strafe = 0;
             double turn = 0;
