@@ -49,7 +49,7 @@ public class AUTONOMOUS extends LinearOpMode {
 
 
             forward = 1;
-            wait(333);
+            sleep(333);
             forward = 0;
 
 
