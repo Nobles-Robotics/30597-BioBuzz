@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
+import static org.firstinspires.ftc.robotcontroller.external.samples.RobotAutoDriveByEncoder_Linear.COUNTS_PER_INCH;
+
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -53,6 +55,7 @@ public class AUTONOMOUS extends LinearOpMode {
 
             }
 
+
             double forward = -0;
             double strafe = 0;
             double turn = 0;
@@ -99,6 +102,8 @@ public class AUTONOMOUS extends LinearOpMode {
             telemetry.addLine("hiiiiiiiiiiiii");
             telemetry.update();
             telemetry.addData("FL (REAL) Power", motor2.getPower());
+            
+
 
         }
 
