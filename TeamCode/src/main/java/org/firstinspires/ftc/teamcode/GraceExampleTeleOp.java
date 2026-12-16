@@ -19,6 +19,7 @@ public class GraceExampleTeleOp extends LinearOpMode {
         DcMotor motor2 = hardwareMap.get(DcMotor.class, "motor2");
         DcMotor motor3 = hardwareMap.get(DcMotor.class, "motor3");
         DcMotor motor4 = hardwareMap.get(DcMotor.class, "motor4");
+        DcMotor motor5 = hardwareMap.get(DcMotor.class, "motor5");
         // DcMotor spinForever = hardwareMap.get(DcMotor.class, "spinForever");
          myServo = hardwareMap.get(Servo.class, "myServo");
          // positional servo
@@ -29,7 +30,7 @@ public class GraceExampleTeleOp extends LinearOpMode {
 
 
         boolean shouldStopOrStart = false;
-        boolean motorStopOrStart = false;
+        boolean flyWheelStopOrStart = false;
 
 
         motor2.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -72,10 +73,15 @@ public class GraceExampleTeleOp extends LinearOpMode {
 //            if (gamepad1.xWasPressed()) {
 //                motor4.setPower(1);
             }
-            // If y is pressed, run the motor in reverse
-//            if (gamepad1.yWasPressed()) {
-//                motor.setPower(-1);
-//            }
+//             If y is pressed, run the motor in reverse
+            if (gamepad1.yWasPressed()) {
+                flyWheelStopOrStart = !flyWheelStopOrStart;
+            }
+            if (flyWheelStopOrStart) {
+                motor5.setPower(1);
+            } else {
+                motor5.setPower(0);
+            }
             // If a is pressed, stop the motor
 //            if (gamepad1.aWasPressed()) {
 //                motor.setPower(0);
